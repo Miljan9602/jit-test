@@ -1,0 +1,46 @@
+{
+  "name": "jit-swap",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "doctor": "tsx packages/shared/src/doctor.ts",
+    "migrate": "tsx packages/shared/src/migrate.ts",
+    "indexer": "tsx packages/indexer/src/main.ts",
+    "api": "tsx packages/api/src/main.ts",
+    "web": "vite --config apps/web/vite.config.ts",
+    "dev": "concurrently -n indexer,api,web -c cyan,magenta,green \"pnpm indexer\" \"pnpm api\" \"pnpm web\"",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "build:web": "vite build --config apps/web/vite.config.ts",
+    "build": "pnpm build:web",
+    "start": "tsx packages/api/src/main.ts",
+    "worker": "tsx packages/indexer/src/main.ts",
+    "heroku-postbuild": "pnpm build:web && pnpm migrate"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "concurrently": "^9.1.0",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.68.0",
+    "vite": "^6.0.5"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.1",
+    "@fastify/static": "^10.1.3",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.0",
+    "pg": "^8.13.1",
+    "viem": "^2.21.55",
+    "zod": "^4.4.3",
+    "tsx": "^4.19.2"
+  },
+  "packageManager": "pnpm@10.30.1"
+}
